@@ -1,0 +1,6 @@
+# macOS clutter
+.DS_Store
+
+# Protect participant data exports from ever being committed to a public repo
+*.csv
+*.json
