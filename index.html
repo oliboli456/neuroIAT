@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Implicit Association Test (IAT) &amp; PHQ-9 Research Study</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =======================================================================
+       SCREEN 0: Informed Consent Form (Official School Research Template)
+       ======================================================================= -->
+  <section id="screen-consent" class="screen" aria-label="Informed Consent Form">
+    <div class="page-shell page-shell-reading">
+      <header class="page-header welcome-hero">
+        <span class="eyebrow">Informed Consent Form</span>
+        <h1>Implicit vs. Explicit Measures of Depression &amp; Self-Helplessness (IAT &amp; PHQ-9)</h1>
+        <p class="subtitle">
+          Please read this consent document carefully before you decide to participate in this study.
+        </p>
+      </header>
+
+      <div id="consent-main-card" class="card consent-card">
+        <div class="consent-flow">
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">1</span>
+            <div class="consent-section-body">
+              <h3>Purpose of the Research Study</h3>
+              <p>
+                This high school neuroscience research study examines the relationship between
+                automatic, implicit word associations (measured using a Self/Others and
+                Hopeless/Hopeful Implicit Association Test) and conscious, self-reported mood
+                symptoms (measured using the PHQ-9 questionnaire) across different high school grade
+                and age groups. Studying how implicit thought patterns relate to explicit mood
+                reports helps deepen scientific understanding of adolescent mental health.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">2</span>
+            <div class="consent-section-body">
+              <h3>Researchers</h3>
+              <p>
+                High school neuroscience student researcher(s), conducted under the supervision of
+                the Adult Sponsor listed below.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">3</span>
+            <div class="consent-section-body">
+              <h3>If You Participate, You Will Be Asked To</h3>
+              <p>
+                In a single private sitting on this study laptop at school, you will select your
+                <strong>Grade</strong> and <strong>Age</strong> and complete two self-administered
+                computerized activities:
+              </p>
+              <ul class="consent-list">
+                <li>
+                  A 7-part computerized <strong>Implicit Association Test (IAT)</strong> in which
+                  you sort words related to <em>Me / Not Me</em> and <em>Hopeless / Hopeful</em>
+                  using the <strong>E</strong> and <strong>I</strong> keys while reaction times are
+                  measured.
+                </li>
+                <li>
+                  A brief self-administered <strong>PHQ-9 mood questionnaire</strong> (9 questions
+                  about feelings, sleep, energy, concentration, and difficult thoughts over the past
+                  2 weeks) plus 1 overall hopeful-to-hopeless self-rating question.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">4</span>
+            <div class="consent-section-body">
+              <h3>Time Required</h3>
+              <p>
+                Approximately <strong>5 to 7 minutes</strong> in one single session. No follow-up
+                sessions are required.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">5</span>
+            <div class="consent-section-body">
+              <h3>Potential Risks</h3>
+              <p>
+                There are no physical procedures, substances, or allergens involved in this study.
+                However, some sorting words (such as <em>sad</em>, <em>helpless</em>, or
+                <em>worthless</em>) and PHQ-9 items (including a question about feeling down or
+                thoughts of self-harm) may cause temporary emotional discomfort. This study is
+                <strong>not</strong> a clinical evaluation or medical diagnosis, and individual
+                scores are not displayed to participants. Free, confidential 24/7 crisis and school
+                counseling resources are listed below.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">6</span>
+            <div class="consent-section-body">
+              <h3>Benefits</h3>
+              <p>
+                There is no financial compensation or direct personal or clinical benefit for
+                participating. Your participation contributes to educational high school
+                neuroscience research.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">7</span>
+            <div class="consent-section-body">
+              <h3>Confidentiality</h3>
+              <p>
+                Your identity will be kept confidential to the extent provided by law. No names or
+                emails are entered into this program; your information will be assigned a unique
+                anonymous code number (e.g., <code>P01</code>) for this study. Study findings will
+                be presented only in summary form and your name will never be used in any report.
+              </p>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <span class="consent-step-num" aria-hidden="true">8</span>
+            <div class="consent-section-body">
+              <h3>Voluntary Participation</h3>
+              <p>
+                Your participation in this study is completely voluntary, and there is no penalty
+                or effect on your grades for choosing not to participate. You may stop or withdraw
+                from the study at any time without consequences (press <strong>Esc</strong> during
+                the word-sorting task or click <strong>Withdraw &amp; Exit</strong> during the
+                questionnaire), and no incomplete data will be saved.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="consent-sponsor-box" role="note">
+          <div>
+            <strong>Adult Sponsor:</strong> Daniel Zucker
+          </div>
+          <div>
+            <strong>Email:</strong>
+            <a href="mailto:Danielz@iceeducate.org">Danielz@iceeducate.org</a>
+          </div>
+        </div>
+
+        <div class="consent-agreement-block">
+          <h3>Agreement</h3>
+          <label class="consent-checkbox-card" for="checkbox-consent-agree">
+            <input type="checkbox" id="checkbox-consent-agree" />
+            <span class="consent-checkbox-custom" aria-hidden="true">&#10003;</span>
+            <span class="consent-checkbox-text">
+              I am attesting that I have read and understand the information above and I freely
+              give my consent/assent to participate in this study.
+            </span>
+          </label>
+        </div>
+
+        <div id="consent-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="consent-actions-bar">
+          <button type="button" id="btn-consent-decline" class="btn btn-secondary">
+            No &mdash; Do Not Participate
+          </button>
+          <button type="button" id="btn-consent-agree" class="btn btn-primary btn-lg">
+            Yes &mdash; Continue to Study &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Shown cleanly if a participant chooses not to participate -->
+      <div id="consent-declined-card" class="card consent-declined-card hidden" role="status">
+        <h2>Thank You for Your Time</h2>
+        <p class="subtitle">
+          No data has been recorded. You may close this window or let the test facilitator know
+          whenever you are ready.
+        </p>
+        <div class="actions-row" style="justify-content: center; margin-top: 22px;">
+          <button type="button" id="btn-consent-return" class="btn btn-secondary">
+            &larr; Return to Consent Form
+          </button>
+        </div>
+      </div>
+
+      <div class="consent-facilitator-bar">
+        <button
+          type="button"
+          id="btn-consent-fac-jump"
+          class="btn-facilitator-trigger"
+        >
+          &#128274; Facilitator Options &amp; Data
+        </button>
+        <span id="consent-demo-active-pill" class="badge badge-demo hidden">
+          Demo Mode Active (4 trials/block)
+        </span>
+      </div>
+
+      <footer class="crisis-footer">
+        <strong>Support &amp; Crisis Resources:</strong> If you or someone you know is struggling or
+        having difficult thoughts, free and confidential help is available 24/7. In the U.S. &amp;
+        Canada, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or text
+        <strong>HOME</strong> to <strong>741741</strong> (Crisis Text Line). Outside the U.S.,
+        find local support at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+        Students can also reach out to a school counselor, nurse, or trusted adult.
+      </footer>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 1: Welcome & Quick Participant Setup (Grade & Age)
+       ======================================================================= -->
+  <main id="screen-welcome" class="screen hidden">
+    <div class="page-shell">
+      <header class="page-header welcome-hero">
+        <div class="welcome-top-meta">
+          <span class="eyebrow">High School Neuroscience Research Project</span>
+          <span class="badge badge-ok">&#10003; Consent Confirmed</span>
+        </div>
+        <h1>Depression / Self-Helplessness IAT &amp; PHQ-9 Study</h1>
+        <div class="welcome-overview-pills" aria-label="Study overview">
+          <span class="overview-pill"><span class="overview-dot"></span> Word-Sorting Task (~4 min)</span>
+          <span class="overview-pill"><span class="overview-dot overview-dot-alt"></span> 10-Question Check-In (~1 min)</span>
+          <span class="overview-pill">100% Anonymous</span>
+        </div>
+      </header>
+
+      <form id="form-welcome" class="card welcome-setup-card" novalidate>
+        <div class="welcome-section-head">
+          <div>
+            <h2>Quick Setup</h2>
+            <span class="field-hint">Two quick selections and you're ready to start.</span>
+          </div>
+          <div class="assigned-id-pill" aria-live="polite">
+            <span class="assigned-id-label">Your ID</span>
+            <strong id="display-assigned-id" class="mono">P01</strong>
+          </div>
+        </div>
+
+        <div class="setup-steps">
+          <!-- Step 1: Grade -->
+          <div class="setup-step-block" id="welcome-step-grade">
+            <div class="setup-step-label">
+              <span class="setup-step-num">1</span>
+              <span class="field-group-label">
+                What grade are you in? <span class="req-star" aria-hidden="true">*</span>
+              </span>
+            </div>
+            <div class="choice-grid choice-grid-5" role="radiogroup" aria-label="Grade" aria-required="true">
+              <label class="choice-tile">
+                <input type="radio" name="grade_choice" value="9th" required />
+                <span>9th</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="grade_choice" value="10th" />
+                <span>10th</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="grade_choice" value="11th" />
+                <span>11th</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="grade_choice" value="12th" />
+                <span>12th</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="grade_choice" value="Other" />
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Age -->
+          <div class="setup-step-block" id="welcome-step-age">
+            <div class="setup-step-label">
+              <span class="setup-step-num">2</span>
+              <span class="field-group-label">
+                How old are you? <span class="req-star" aria-hidden="true">*</span>
+              </span>
+            </div>
+            <div class="choice-grid choice-grid-6" role="group" aria-label="Age">
+              <button type="button" class="choice-tile-btn" data-age-chip="14">14</button>
+              <button type="button" class="choice-tile-btn" data-age-chip="15">15</button>
+              <button type="button" class="choice-tile-btn" data-age-chip="16">16</button>
+              <button type="button" class="choice-tile-btn" data-age-chip="17">17</button>
+              <button type="button" class="choice-tile-btn" data-age-chip="18">18</button>
+              <input
+                type="number"
+                id="input-age"
+                name="age"
+                class="choice-tile-input"
+                min="10"
+                max="99"
+                placeholder="Other"
+                aria-label="Custom age"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="participant-id-error" class="alert alert-error hidden" role="alert"></div>
+        <div id="participant-id-warning" class="alert alert-warn hidden" role="alert"></div>
+
+        <div class="actions-row actions-between welcome-cta-row">
+          <span id="welcome-ready-hint" class="field-hint">Select your grade and age to begin.</span>
+          <button type="submit" id="btn-begin-study" class="btn btn-primary btn-lg">
+            Begin Study &rarr;
+          </button>
+        </div>
+      </form>
+
+      <div class="disclaimer-box disclaimer-compact" role="note">
+        <strong>Educational Study Notice:</strong> This is a high school neuroscience project,
+        <strong>not</strong> a medical test or clinical diagnosis. Participation is voluntary, you
+        may stop at any time, and all responses are recorded anonymously under your assigned ID only.
+      </div>
+
+      <!-- Password-Locked Facilitator Options & Data Manager -->
+      <section class="facilitator-lock-shell" aria-label="Facilitator options and data">
+        <!-- Locked Bar (visible to participants — minimal & unobtrusive) -->
+        <div id="welcome-facilitator-locked" class="facilitator-locked-bar">
+          <div class="facilitator-locked-left">
+            <button
+              type="button"
+              id="btn-welcome-fac-open-auth"
+              class="btn-facilitator-trigger"
+            >
+              &#128274; Facilitator Options &amp; Data
+            </button>
+            <span id="welcome-demo-active-pill" class="badge badge-demo hidden">
+              Demo Mode Active (4 trials/block)
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span id="welcome-settings-summary" class="field-hint"></span>
+            <button
+              type="button"
+              id="btn-welcome-back-consent"
+              class="btn-facilitator-cancel"
+              style="margin-left: 0;"
+            >
+              &larr; Consent Form
+            </button>
+          </div>
+        </div>
+
+        <!-- Password Prompt -->
+        <form id="form-welcome-fac-auth" class="facilitator-auth-box hidden" novalidate>
+          <div class="facilitator-auth-row">
+            <label for="input-welcome-fac-pwd" class="facilitator-auth-label">
+              Facilitator Password:
+            </label>
+            <input
+              type="password"
+              id="input-welcome-fac-pwd"
+              class="facilitator-pwd-input"
+              placeholder="Enter password"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
+            <button
+              type="button"
+              id="btn-welcome-fac-auth-cancel"
+              class="btn-facilitator-cancel"
+            >
+              Cancel
+            </button>
+          </div>
+          <div id="welcome-fac-auth-error" class="alert alert-error hidden" role="alert"></div>
+        </form>
+
+        <!-- Unlocked Facilitator Panel (Study Settings, Data Export, Balance Monitor, Password) -->
+        <div id="welcome-facilitator-panel" class="card facilitator-unlocked-panel hidden">
+          <div class="facilitator-panel-header">
+            <div>
+              <span class="eyebrow">Unlocked &mdash; Facilitator Only</span>
+              <h2 style="margin: 0;">Study Options &amp; Data Manager</h2>
+            </div>
+            <button
+              type="button"
+              id="btn-welcome-fac-lock"
+              class="btn btn-secondary btn-sm"
+            >
+              &#128274; Lock Panel
+            </button>
+          </div>
+
+          <div id="facilitator-settings-details" class="facilitator-settings-body" style="border-top: none; margin-top: 12px; padding-top: 0;">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="input-id-prefix">Auto-ID Prefix (Multi-Laptop)</label>
+                <input
+                  type="text"
+                  id="input-id-prefix"
+                  maxlength="6"
+                  value="P"
+                  placeholder="e.g., P or B"
+                  autocomplete="off"
+                />
+                <span class="field-hint">Default <code>P</code> (P01, P02…). Set Laptop 2 to <code>B</code> (B01, B02…) to avoid ID collisions.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="input-participant-id-override">Custom ID Override (Next Participant Only)</label>
+                <input
+                  type="text"
+                  id="input-participant-id-override"
+                  placeholder="Leave blank for auto"
+                  autocomplete="off"
+                />
+                <span class="field-hint">Optional — overrides the auto ID for the next student, then resets to auto.</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="field-group-label">Group / Condition <span class="optional-tag">(Optional data tag)</span></span>
+              <div class="segmented-control" role="radiogroup" aria-label="Group or Condition">
+                <label class="segmented-option">
+                  <input type="radio" name="group_condition" value="Standard" checked />
+                  <span>Standard</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="group_condition" value="Control" />
+                  <span>Control</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="group_condition" value="Experimental" />
+                  <span>Experimental</span>
+                </label>
+              </div>
+              <span class="field-hint">Leave on <code>Standard</code> for correlational studies; use Control/Experimental only if running an intervention.</span>
+            </div>
+
+            <div class="form-field">
+              <span class="field-group-label">Task Order (Balanced 2&times;2 Counterbalancing)</span>
+              <div class="segmented-control" role="radiogroup" aria-label="Task Order">
+                <label class="segmented-option">
+                  <input type="radio" name="task_order" value="auto" checked />
+                  <span>Auto (Balanced)</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="task_order" value="IAT_first" />
+                  <span>IAT First</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="task_order" value="PHQ9_first" />
+                  <span>PHQ-9 First</span>
+                </label>
+              </div>
+              <span class="field-hint">Auto balances across all 4 order &times; pairing cells based on saved real sessions.</span>
+            </div>
+
+            <div class="form-field">
+              <span class="field-group-label">IAT Starting Pairing (Blocks 3–4)</span>
+              <div class="segmented-control" role="radiogroup" aria-label="IAT Starting Pairing">
+                <label class="segmented-option">
+                  <input type="radio" name="iat_pairing" value="auto" checked />
+                  <span>Auto (Balanced)</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="iat_pairing" value="me_hopeless_first" />
+                  <span>Me + Hopeless</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="iat_pairing" value="me_hopeful_first" />
+                  <span>Me + Hopeful</span>
+                </label>
+              </div>
+              <span class="field-hint">D-score sign adjusts automatically so positive = stronger Me + Hopeless.</span>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label-title">Practice / Demo Mode (4 trials per block)</div>
+                <div class="toggle-label-desc">
+                  Shortens every IAT block to 4 trials (28 total instead of 200) to quickly test math
+                  and CSV export.
+                </div>
+              </div>
+              <label class="switch" aria-label="Enable Practice / Demo Mode">
+                <input type="checkbox" id="toggle-demo-mode" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Saved Data Controls -->
+          <div class="actions-row actions-between" style="margin-top: 0;">
+            <div>
+              <strong>Saved Local Sessions:</strong>
+              <span id="welcome-saved-count" class="badge badge-neutral" style="margin-left: 8px;">
+                0 participants saved locally
+              </span>
+            </div>
+            <div class="actions-row" style="margin-top: 0; gap: 8px;">
+              <button
+                type="button"
+                id="btn-welcome-export-summary"
+                class="btn btn-secondary btn-sm"
+                disabled
+              >
+                Download Summary CSV
+              </button>
+              <button
+                type="button"
+                id="btn-welcome-backup-json"
+                class="btn btn-secondary btn-sm"
+                disabled
+              >
+                Backup JSON
+              </button>
+              <button
+                type="button"
+                id="btn-welcome-import-json"
+                class="btn btn-secondary btn-sm"
+              >
+                Import / Merge JSON
+              </button>
+              <input
+                type="file"
+                id="input-import-json"
+                accept=".json,application/json"
+                class="hidden"
+              />
+              <button
+                type="button"
+                id="btn-welcome-clear-sessions"
+                class="btn btn-danger-outline btn-sm"
+                disabled
+              >
+                Clear Data
+              </button>
+            </div>
+          </div>
+
+          <details class="collapsible-card" style="margin-top: 14px; margin-bottom: 10px;">
+            <summary>Live Sample Balance &amp; Study Monitor (Non-Demo Real Data)</summary>
+            <div id="welcome-analytics-body" class="details-body"></div>
+          </details>
+
+          <details class="collapsible-card" style="margin-top: 0; margin-bottom: 10px;">
+            <summary>View / Manage Saved Participants</summary>
+            <div class="details-body table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Grade</th>
+                    <th>Group</th>
+                    <th>Task Order</th>
+                    <th>IAT Start</th>
+                    <th>D-Score</th>
+                    <th>PHQ-9</th>
+                    <th>Err %</th>
+                    <th>Quality</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="welcome-sessions-tbody"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- Change Facilitator Password -->
+          <details class="collapsible-card" style="margin-top: 0; margin-bottom: 0;">
+            <summary>Change Facilitator Password</summary>
+            <div class="details-body">
+              <form id="form-change-password" class="change-pwd-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="input-new-fac-pwd">New Password</label>
+                    <input
+                      type="password"
+                      id="input-new-fac-pwd"
+                      placeholder="Enter new password"
+                      autocomplete="new-password"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="input-confirm-fac-pwd">Confirm New Password</label>
+                    <input
+                      type="password"
+                      id="input-confirm-fac-pwd"
+                      placeholder="Re-enter new password"
+                      autocomplete="new-password"
+                    />
+                  </div>
+                </div>
+                <div id="change-pwd-error" class="alert alert-error hidden" role="alert"></div>
+                <div class="actions-row" style="margin-top: 12px;">
+                  <button type="submit" class="btn btn-secondary btn-sm">
+                    Save New Password
+                  </button>
+                  <span class="field-hint">Stored locally in this browser.</span>
+                </div>
+              </form>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer class="crisis-footer">
+        <strong>Support &amp; Crisis Resources:</strong> If you or someone you know is struggling or
+        having difficult thoughts, free and confidential help is available 24/7. In the U.S. &amp;
+        Canada, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or text
+        <strong>HOME</strong> to <strong>741741</strong> (Crisis Text Line). Outside the U.S.,
+        find local support at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+        Students can also reach out to a school counselor, nurse, or trusted adult.
+      </footer>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       SCREEN 2: Brief Interstitial Between Tasks
+       ======================================================================= -->
+  <section id="screen-transition" class="screen hidden" aria-live="polite">
+    <div class="transition-wrapper">
+      <div class="transition-card">
+        <div class="study-steps" aria-hidden="true">
+          <span class="study-step study-step-done">&#10003; Part 1 Done</span>
+          <span class="study-step-arrow">&rarr;</span>
+          <span class="study-step study-step-active">Part 2 Next</span>
+        </div>
+        <h2 id="transition-title">Part 1 Complete</h2>
+        <p id="transition-description">
+          Take a short breath, then continue to the second part of the study when ready.
+        </p>
+        <button type="button" id="btn-transition-continue" class="btn btn-primary btn-lg">
+          Continue
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 3: Distraction-Free 7-Block IAT Canvas (#1e1e1e)
+       ======================================================================= -->
+  <section id="screen-iat" class="screen hidden" aria-label="Implicit Association Test">
+    <div class="iat-top-bar">
+      <div class="iat-corner iat-corner-left">
+        <div class="iat-key-hint">Press <span class="iat-key-cap">E</span> for</div>
+        <div id="iat-left-labels" class="iat-corner-labels"></div>
+      </div>
+
+      <div class="iat-corner iat-corner-right">
+        <div class="iat-key-hint">Press <span class="iat-key-cap">I</span> for</div>
+        <div id="iat-right-labels" class="iat-corner-labels"></div>
+      </div>
+    </div>
+
+    <div class="iat-center-stage">
+      <!-- Block Instruction Overlay -->
+      <div id="iat-instruction-overlay" class="iat-instruction-overlay">
+        <div class="iat-instruction-header">
+          <h2 id="iat-block-title">Part 1 of 7</h2>
+          <span id="iat-block-trial-meta" class="badge badge-neutral">20 trials</span>
+        </div>
+        <div id="iat-switch-banner" class="iat-switch-banner hidden">
+          Attention: Category sides have changed. Check the keys below!
+        </div>
+        <div class="iat-keymap-grid" aria-label="Key assignments for this part">
+          <div class="iat-keymap-card">
+            <div class="iat-keymap-key"><span class="iat-key-cap">E</span> Left Key</div>
+            <div id="iat-keymap-left" class="iat-keymap-labels"></div>
+          </div>
+          <div class="iat-keymap-card">
+            <div class="iat-keymap-key"><span class="iat-key-cap">I</span> Right Key</div>
+            <div id="iat-keymap-right" class="iat-keymap-labels"></div>
+          </div>
+        </div>
+        <p id="iat-block-instruction-text"></p>
+        <div id="iat-word-reference" class="iat-word-reference hidden"></div>
+        <p class="iat-error-rule-note">
+          Wrong key shows a red <strong>X</strong> — press the correct key to continue.
+        </p>
+        <div class="iat-space-prompt">
+          <div>Press <span class="iat-key-cap">SPACE</span> to begin</div>
+          <button type="button" id="btn-iat-start-block" class="btn btn-secondary btn-sm">
+            or click here to start
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Trial Stimulus Display -->
+      <div id="iat-stimulus-area" class="iat-stimulus-area hidden">
+        <div class="iat-stimulus-slot">
+          <div id="iat-fixation-cross" class="iat-fixation-cross hidden" aria-hidden="true">+</div>
+          <div id="iat-stimulus-word" class="iat-stimulus-word hidden"></div>
+        </div>
+        <div class="iat-error-slot">
+          <div id="iat-error-mark" class="iat-error-mark hidden" role="alert">X</div>
+        </div>
+      </div>
+
+      <!-- Voluntary Pause / Stop Study Modal (triggered via Esc key) -->
+      <div id="iat-pause-modal" class="iat-pause-modal hidden" role="dialog" aria-modal="true" aria-labelledby="iat-pause-title">
+        <div class="iat-pause-card">
+          <h2 id="iat-pause-title">Study Paused</h2>
+          <p>
+            You may stop participating at any time. If you resume, the current word will restart
+            fresh so your reaction time is not affected.
+          </p>
+          <div class="iat-pause-actions">
+            <button type="button" id="btn-iat-resume" class="btn btn-primary">
+              Resume Study
+            </button>
+            <button type="button" id="btn-iat-abort" class="btn btn-danger-outline">
+              Withdraw &amp; Exit to Start
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="iat-bottom-bar">
+      <span id="iat-block-footer-status">Part 1 of 7</span>
+      <span id="iat-demo-badge" class="badge badge-demo hidden">Demo Mode (4 trials/block)</span>
+      <span>Left = <strong>E</strong> &nbsp;&middot;&nbsp; Right = <strong>I</strong> &nbsp;&middot;&nbsp; <strong>Esc</strong> = Pause / Exit</span>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 4: PHQ-9 Depression Questionnaire + 1-Item Explicit Self-Rating
+       ======================================================================= -->
+  <section id="screen-phq9" class="screen hidden" aria-label="PHQ-9 Questionnaire">
+    <div class="page-shell">
+      <header class="page-header phq9-hero">
+        <div class="phq9-header-row">
+          <span class="eyebrow">Mood Check-In (PHQ-9)</span>
+          <span id="phq9-participant-badge" class="badge badge-neutral">Participant</span>
+        </div>
+        <h1>How Have You Been Feeling?</h1>
+        <p class="subtitle">
+          Pick the option that best fits you for each statement. There are no right or wrong answers.
+        </p>
+      </header>
+
+      <div class="phq9-sticky-bar">
+        <div class="phq9-sticky-top">
+          <span class="phq9-sticky-prompt">
+            Over the last 2 weeks, how often have you been bothered by...
+          </span>
+          <span id="phq9-progress-badge" class="badge badge-neutral">0 / 10</span>
+        </div>
+        <div class="phq9-progress-track" aria-hidden="true">
+          <div id="phq9-progress-fill" class="phq9-progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="form-phq9" novalidate>
+        <div id="phq9-items-container"></div>
+
+        <!-- Clear Transition Divider into Item 10 (Timeframe changes to "Right Now") -->
+        <div class="phq9-section-divider" aria-hidden="true">
+          <span>Final Question &mdash; Right Now</span>
+        </div>
+
+        <!-- 1-Item Explicit Hopeful vs. Hopeless Self-Rating (for Implicit vs. Explicit comparison) -->
+        <fieldset class="phq9-item explicit-rating-card" id="fieldset-explicit-rating">
+          <legend class="phq9-question">
+            <span class="phq9-num">10</span>
+            <span class="phq9-question-text">
+              Overall, <strong>right now</strong>, how <strong>hopeful</strong> or <strong>hopeless</strong> do you
+              feel about yourself?
+            </span>
+            <span class="phq9-done-check" aria-hidden="true">&#10003;</span>
+          </legend>
+          <div class="explicit-scale-anchors" aria-hidden="true">
+            <span class="explicit-anchor-hopeful">&larr; Very Hopeful / Capable</span>
+            <span>Neutral</span>
+            <span class="explicit-anchor-hopeless">Very Hopeless / Helpless &rarr;</span>
+          </div>
+          <div id="explicit-rating-options" class="explicit-options-grid"></div>
+        </fieldset>
+
+        <div id="phq9-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="phq9-footer-bar">
+          <button type="button" id="btn-phq9-withdraw" class="btn-facilitator-cancel" style="margin-left: 0; padding: 6px 8px;">
+            Withdraw &amp; Exit
+          </button>
+          <div class="phq9-footer-right">
+            <span id="phq9-remaining-hint" class="field-hint">10 questions remaining</span>
+            <button type="submit" id="btn-phq9-submit" class="btn btn-primary btn-lg">
+              Finish &amp; Continue &rarr;
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <footer class="crisis-footer">
+        <strong>Support &amp; Crisis Resources:</strong> This questionnaire is for an educational
+        research project and is not a diagnosis. If any of these questions bring up difficult
+        feelings, free confidential support is available 24/7: call or text <strong>988</strong>
+        (U.S./Canada), text <strong>HOME</strong> to <strong>741741</strong>, visit
+        <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>,
+        or talk with a school counselor or trusted adult.
+      </footer>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 5: Participant Thank-You End Screen (Hides Results from Participant)
+       ======================================================================= -->
+  <section id="screen-complete" class="screen hidden" aria-label="Study Complete">
+    <div class="complete-wrapper">
+      <div class="complete-card">
+        <div class="complete-check-icon" aria-hidden="true">&#10003;</div>
+        <span class="eyebrow">Study Complete</span>
+        <h1>Thank You for Participating!</h1>
+        <p class="complete-message">
+          You have completed both parts of this neuroscience research study. Your responses have
+          been recorded anonymously under Participant ID
+          <strong id="complete-participant-id" class="mono">P01</strong>.
+        </p>
+        <p class="complete-instruction">
+          Please leave this screen open and let the <strong>test facilitator</strong> know that you
+          are finished.
+        </p>
+
+        <div class="complete-resources-box" role="note">
+          <strong>Reminder &amp; Support Resources:</strong> This project is for high school
+          neuroscience coursework and is <strong>not</strong> a clinical evaluation or diagnosis.
+          If you or someone you know is ever feeling overwhelmed or having difficult thoughts,
+          free and confidential help is available 24/7: call or text <strong>988</strong>
+          (U.S./Canada Suicide &amp; Crisis Lifeline), text <strong>HOME</strong> to
+          <strong>741741</strong> (Crisis Text Line), visit
+          <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>,
+          or talk with a school counselor or trusted adult.
+        </div>
+
+        <div class="facilitator-gate">
+          <button
+            type="button"
+            id="btn-facilitator-unlock"
+            class="btn-facilitator-trigger"
+          >
+            &#128274; Test Facilitator Access &rarr;
+          </button>
+
+          <form id="form-complete-fac-auth" class="facilitator-confirm-panel hidden" novalidate>
+            <div class="facilitator-confirm-text">
+              <strong>Facilitator Only:</strong> Enter the facilitator password after the
+              participant has stepped away to view results or reset for the next participant.
+            </div>
+            <div class="facilitator-auth-row">
+              <input
+                type="password"
+                id="input-complete-fac-pwd"
+                class="facilitator-pwd-input"
+                placeholder="Enter password"
+                autocomplete="off"
+              />
+              <button
+                type="submit"
+                id="btn-facilitator-view-results"
+                class="btn btn-primary btn-sm"
+              >
+                Unlock Results
+              </button>
+              <button
+                type="button"
+                id="btn-facilitator-skip-next"
+                class="btn btn-secondary btn-sm"
+              >
+                Unlock &amp; Next Participant
+              </button>
+              <button
+                type="button"
+                id="btn-facilitator-cancel"
+                class="btn-facilitator-cancel"
+              >
+                Cancel
+              </button>
+            </div>
+            <div id="complete-fac-auth-error" class="alert alert-error hidden" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 6: Facilitator Results & Google Sheets CSV Data Export
+       ======================================================================= -->
+  <section id="screen-results" class="screen hidden" aria-label="Facilitator Results and Export">
+    <div class="page-shell page-shell-wide">
+      <header class="page-header results-header-bar">
+        <div>
+          <span class="eyebrow">Facilitator View &mdash; Private Data Summary</span>
+          <h1>Participant Results &amp; Data Export</h1>
+          <p class="subtitle">
+            Summary results have been automatically saved to this browser's local storage so multiple
+            participants tested on the same laptop can be exported together into Google Sheets.
+          </p>
+        </div>
+        <div class="results-header-actions">
+          <button type="button" id="btn-next-participant-top" class="btn btn-primary">
+            &larr; New Participant (Start Screen)
+          </button>
+        </div>
+      </header>
+
+      <div id="results-demo-notice" class="alert alert-demo hidden">
+        <strong>Demo Mode Recording:</strong> This session used 4 trials per block for testing
+        (marked <code>demo_mode = true</code> in CSV exports). Remember to delete demo rows before
+        final statistical analysis.
+      </div>
+
+      <div id="results-support-banner" class="alert alert-support hidden" role="note">
+        <strong>Facilitator Care Flag:</strong> This participant's PHQ-9 responses indicated
+        elevated distress (PHQ-9 &ge; 10 or Item 9 &gt; 0). Standard crisis and school counseling
+        resources were displayed on the participant's thank-you screen; follow your study's
+        school advisor / ethics protocol if appropriate.
+      </div>
+
+      <!-- Primary Metric Cards -->
+      <div class="metrics-grid">
+        <div class="metric-card metric-card-wide">
+          <span class="metric-label">IAT D-Score (Greenwald et al., 2003)</span>
+          <div id="res-dscore-value" class="metric-value">+0.000</div>
+          <div id="res-dscore-interp" class="metric-sub"></div>
+          <div class="dscore-scale" aria-hidden="true">
+            <div class="dscore-track">
+              <div class="dscore-zero-tick"></div>
+              <div id="dscore-bar-marker" class="dscore-marker"></div>
+            </div>
+            <div class="dscore-scale-labels">
+              <span>-2.0 (Me + Hopeful)</span>
+              <span>0.0</span>
+              <span>+2.0 (Me + Hopeless)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">PHQ-9 Total Score</span>
+          <div id="res-phq9-value" class="metric-value">0 / 27</div>
+          <div class="metric-sub">Severity Tier: <strong id="res-phq9-severity">Minimal</strong></div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Mean Congruent RT (Me + Hopeless)</span>
+          <div id="res-congruent-rt" class="metric-value">0.0 ms</div>
+          <div class="metric-sub">Valid trials &le; 10,000 ms</div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Mean Incongruent RT (Me + Hopeful)</span>
+          <div id="res-incongruent-rt" class="metric-value">0.0 ms</div>
+          <div class="metric-sub">Valid trials &le; 10,000 ms</div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Error Rate &amp; Automated Quality Check</span>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+            <span id="res-error-rate" class="metric-value">0.0%</span>
+            <span id="res-quality-badge"></span>
+          </div>
+          <div id="res-error-rate-sub" class="metric-sub"></div>
+          <div id="res-quality-sub" class="metric-sub"></div>
+        </div>
+      </div>
+
+      <div class="card-subtle" style="font-size: 0.84rem; color: var(--text-secondary);">
+        <strong style="color: var(--text-primary);">Fixed Pre-Set Quality Benchmarks:</strong>
+        IAT exclusion flags trigger automatically if combined-block error rate <strong>&gt; 30%</strong>,
+        any single combined block (3, 4, 6, or 7) error rate <strong>&gt; 40%</strong> (Nock et al., 2010;
+        Nosek et al., 2007; typical IAT average is ~5–10%), or <strong>&gt; 10%</strong> of combined trials
+        are faster than <strong>300 ms</strong> (Greenwald et al., 2003). PHQ-9 review flags trigger if
+        completed in <strong>&lt; 10 seconds</strong> or all 9 items have identical non-zero responses.
+      </div>
+
+      <!-- Google Sheets CSV Export Panel -->
+      <section class="export-card">
+        <h2>Google Sheets Data Export</h2>
+        <p class="subtitle">
+          Import <code>summary_all_participants.csv</code> directly into Google Sheets (File &rarr;
+          Import) to compute Pearson's <em>r</em> correlation and scatterplots between IAT D-Score
+          and PHQ-9 Total Score.
+        </p>
+
+        <div class="export-buttons-grid">
+          <div class="export-action-box">
+            <div>
+              <h3>1. All-Participants Summary CSV</h3>
+              <p>
+                One row per participant saved in this browser (<span id="results-saved-count">1 participant row</span>).
+              </p>
+            </div>
+            <button type="button" id="btn-export-summary" class="btn btn-primary">
+              Download summary_all_participants.csv
+            </button>
+          </div>
+
+          <div class="export-action-box">
+            <div>
+              <h3>2. Trial-Level Raw Data CSV</h3>
+              <p>
+                Every single trial's block, stimulus, latency (ms), and error flag for outlier/skew
+                analysis: <code id="raw-csv-filename">raw_trials_P01.csv</code>
+              </p>
+            </div>
+            <button type="button" id="btn-export-raw" class="btn btn-secondary">
+              Download Trial-Level CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="actions-row" style="justify-content: flex-end; margin-top: 18px;">
+          <button type="button" id="btn-next-participant" class="btn btn-secondary">
+            + Start Next Participant
+          </button>
+        </div>
+      </section>
+
+      <!-- Summary Table -->
+      <section class="card">
+        <h2>Participant Summary Table</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tbody id="results-summary-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Individual PHQ-9 Item Scores -->
+      <section class="card">
+        <h2>Individual PHQ-9 Item Scores</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">Item</th>
+                <th>Domain</th>
+                <th style="width: 240px;">Response (0–3)</th>
+              </tr>
+            </thead>
+            <tbody id="results-phq9-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Collapsible IAT Block & Formula Audit -->
+      <details class="collapsible-card">
+        <summary>IAT Block-by-Block Stats &amp; D-Score Calculation Breakdown</summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Block</th>
+                  <th>Type</th>
+                  <th>Pairing</th>
+                  <th>Valid / Total Trials</th>
+                  <th>Mean RT</th>
+                  <th>Errors</th>
+                </tr>
+              </thead>
+              <tbody id="results-blocks-tbody"></tbody>
+            </table>
+          </div>
+          <div id="results-dscore-formula" class="formula-box mono"></div>
+        </div>
+      </details>
+
+      <!-- Collapsible All Saved Participants Table -->
+      <details class="collapsible-card">
+        <summary>All Saved Participants in This Browser (localStorage)</summary>
+        <div class="details-body table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Grade</th>
+                <th>Group</th>
+                <th>Task Order</th>
+                <th>IAT Start</th>
+                <th>D-Score</th>
+                <th>PHQ-9</th>
+                <th>Err %</th>
+                <th>Quality</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="results-sessions-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="actions-row" style="justify-content: flex-end; margin-top: 20px;">
+        <button type="button" id="btn-next-participant-bottom" class="btn btn-primary btn-lg">
+          &larr; Return to Start Screen for Next Participant
+        </button>
+      </div>
+
+      <footer class="crisis-footer">
+        <strong>Educational Disclaimer &amp; Crisis Resources:</strong> Results above are for
+        high school neuroscience coursework and do <strong>not</strong> constitute a medical or
+        psychological diagnosis. If you or someone you know needs support, call or text
+        <strong>988</strong> (U.S./Canada Suicide &amp; Crisis Lifeline), text <strong>HOME</strong>
+        to <strong>741741</strong> (Crisis Text Line), or visit
+        <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+      </footer>
+    </div>
+  </section>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Vanilla Scripts (work via both file:// and http:// with zero build step) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/scoring.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/iat-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
