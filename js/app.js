@@ -502,7 +502,7 @@
     } else {
       titleEl.textContent = 'Part 1 Complete — Next: Word Sorting Task (IAT)';
       descEl.textContent =
-        'Thank you for completing the questionnaire. Next, you will complete a 7-part keyboard word sorting task using the E and I keys.';
+        'Thank you for completing the questionnaire. Next, you will complete a 7-part keyboard word sorting task using the E and I keys. Go as fast as you can using your first instinct — don\'t overthink each word!';
       btnEl.textContent = 'Continue to Word Sorting Task';
     }
 
@@ -539,6 +539,7 @@
       blockTitle: $('iat-block-title'),
       blockTrialMeta: $('iat-block-trial-meta'),
       blockInstructionText: $('iat-block-instruction-text'),
+      speedBanner: $('iat-speed-banner'),
       switchBanner: $('iat-switch-banner'),
       wordReference: $('iat-word-reference'),
       startBlockBtn: $('btn-iat-start-block'),

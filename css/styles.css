@@ -665,6 +665,37 @@ select:focus {
   font-size: 0.98rem;
 }
 
+.speed-notice-box {
+  margin-top: 18px;
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-left: 4px solid var(--iat-attribute);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.speed-notice-box strong {
+  color: #ffffff;
+}
+
+.iat-speed-banner {
+  background-color: rgba(56, 189, 248, 0.13);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.91rem;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.iat-speed-banner strong {
+  color: #ffffff;
+}
+
 .iat-switch-banner {
   background-color: var(--warn-bg);
   border: 1px solid rgba(251, 191, 36, 0.45);

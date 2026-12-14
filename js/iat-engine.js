@@ -215,6 +215,14 @@
       block.trialCount + ' trials' + (this.demoMode ? ' (Demo Mode)' : '');
     this.el.blockInstructionText.textContent = block.instruction;
 
+    if (this.el.speedBanner) {
+      if (block.blockNumber === 1) {
+        this.el.speedBanner.classList.remove('hidden');
+      } else {
+        this.el.speedBanner.classList.add('hidden');
+      }
+    }
+
     if (block.highlightSwitch) {
       this.el.switchBanner.classList.remove('hidden');
     } else {
