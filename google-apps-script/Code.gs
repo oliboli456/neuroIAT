@@ -17,8 +17,9 @@
  *    or paste it inside Facilitator Options (password 1103) -> Google Sheets Sync.
  */
 
-var SUMMARY_SHEET_NAME = 'Summary';
+var SUMMARY_SHEET_NAME = 'IAT RESULTS';
 var RAW_TRIALS_SHEET_NAME = 'Raw_Trials';
+var WRITE_RAW_TRIALS_TAB = true; // Set to false if your teacher only wants the 'IAT RESULTS' tab touched
 
 var SUMMARY_HEADERS = [
   'participant_id',
@@ -176,7 +177,7 @@ function doPost(e) {
     summarySheet.appendRow(summaryRow);
 
     var trialsWritten = 0;
-    if (Array.isArray(payload.rawTrials) && payload.rawTrials.length > 0) {
+    if (WRITE_RAW_TRIALS_TAB && Array.isArray(payload.rawTrials) && payload.rawTrials.length > 0) {
       var rawSheet = getOrCreateSheet(ss, RAW_TRIALS_SHEET_NAME, RAW_TRIAL_HEADERS);
       var trialRows = payload.rawTrials.map(function (t) {
         return RAW_TRIAL_HEADERS.map(function (key) {

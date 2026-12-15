@@ -152,7 +152,7 @@
    */
   const CLOUD_SYNC = {
     ENDPOINT_URL:
-      'https://script.google.com/macros/s/AKfycbxeHv3aavBjZPY53Eu8XAY5J6rNry9r4a1KcPXeZIMmZQKOvWLoQUMHy3NuwA8vwvhp/exec',
+      'https://script.google.com/macros/s/AKfycbzN841VRUIq5kB_Bi-5o4XZH2IymBT9Sxj8G5O877pVmuikS5NpJBTOhxttxEICXy9-Qg/exec',
     INCLUDE_RAW_TRIALS: true,
     SKIP_DEMO_RUNS: true
   };
