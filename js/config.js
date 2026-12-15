@@ -146,6 +146,18 @@
   const DEFAULT_FACILITATOR_PASSWORD = '1103';
 
   /**
+   * Central Google Sheets Sync configuration (Google Apps Script Web App).
+   * Paste your deployed Web App URL (ending in /exec) into ENDPOINT_URL so
+   * every borrowed laptop automatically syncs results to one central Google Sheet.
+   */
+  const CLOUD_SYNC = {
+    ENDPOINT_URL:
+      'https://script.google.com/macros/s/AKfycbxeHv3aavBjZPY53Eu8XAY5J6rNry9r4a1KcPXeZIMmZQKOvWLoQUMHy3NuwA8vwvhp/exec',
+    INCLUDE_RAW_TRIALS: true,
+    SKIP_DEMO_RUNS: true
+  };
+
+  /**
    * Builds the 7-block IAT specification for a given initial pairing condition.
    *
    * @param {'me_hopeless_first' | 'me_hopeful_first'} initialPairing
@@ -429,6 +441,7 @@
     IAT_TIMING: IAT_TIMING,
     QUALITY_THRESHOLDS: QUALITY_THRESHOLDS,
     DEFAULT_FACILITATOR_PASSWORD: DEFAULT_FACILITATOR_PASSWORD,
+    CLOUD_SYNC: CLOUD_SYNC,
     buildIATBlocks: buildIATBlocks,
     generateBlockTrials: generateBlockTrials
   };

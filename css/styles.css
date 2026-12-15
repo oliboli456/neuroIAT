@@ -2627,6 +2627,39 @@ input[type="password"]:focus {
   margin-bottom: 10px;
 }
 
+/* Cloud Sync Status Banner on Results Screen */
+.cloud-sync-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-radius: var(--radius-md);
+  padding: 11px 15px;
+  margin-bottom: 14px;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+
+.cloud-sync-ok {
+  background-color: var(--ok-bg);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: var(--ok-text);
+}
+
+.cloud-sync-pending,
+.cloud-sync-info {
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: var(--text-secondary);
+}
+
+.cloud-sync-warn {
+  background-color: var(--warn-bg);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--warn-text);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */

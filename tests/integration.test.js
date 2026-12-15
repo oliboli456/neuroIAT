@@ -323,10 +323,30 @@ runTest('Full 7-block IATEngine simulation: repeat ignore, red X error penalty, 
   assert.strictEqual(sandbox.NeuroStudy.Storage.verifyFacilitatorPassword('1103'), false);
   assert.strictEqual(sandbox.NeuroStudy.Storage.verifyFacilitatorPassword('2468'), true);
 
-  // Verify auto-assigned Participant IDs and custom laptop prefix (P01.. -> B01..)
+  // Verify Google Sheets Cloud Sync URL is configured by default & generates collision-free IDs
+  assert.strictEqual(sandbox.NeuroStudy.Storage.isCloudSyncConfigured(), true);
   assert.strictEqual(sandbox.NeuroStudy.Storage.getIdPrefix(), 'P');
-  assert.strictEqual(sandbox.NeuroStudy.Storage.getNextAutoParticipantId('P'), 'P03'); // P01 & P02 already saved
+  const defaultCloudId = sandbox.NeuroStudy.Storage.getNextAutoParticipantId('P');
+  assert.ok(/^P-\d{4}$/.test(defaultCloudId), `Expected collision-free ID like P-1234, got ${defaultCloudId}`);
+
   sandbox.NeuroStudy.Storage.setIdPrefix('b');
   assert.strictEqual(sandbox.NeuroStudy.Storage.getIdPrefix(), 'B');
+  const prefixCloudId = sandbox.NeuroStudy.Storage.getNextAutoParticipantId();
+  assert.ok(/^B-\d{4}$/.test(prefixCloudId), `Expected collision-free ID like B-1234, got ${prefixCloudId}`);
+
+  // Verify sequential fallback when Cloud Sync endpoint is unset
+  sandbox.NeuroStudy.Config.CLOUD_SYNC.ENDPOINT_URL = '';
+  sandbox.NeuroStudy.Storage.setCloudSyncUrl('');
+  assert.strictEqual(sandbox.NeuroStudy.Storage.isCloudSyncConfigured(), false);
+  assert.strictEqual(sandbox.NeuroStudy.Storage.getNextAutoParticipantId('P'), 'P03'); // P01 & P02 already saved
   assert.strictEqual(sandbox.NeuroStudy.Storage.getNextAutoParticipantId(), 'B01');
+
+  // Verify Apps Script headers match js/storage.js headers 100%
+  const gsCode = fs.readFileSync(path.join(ROOT, 'google-apps-script/Code.gs'), 'utf8');
+  sandbox.NeuroStudy.Storage.SUMMARY_CSV_HEADERS.forEach((col) => {
+    assert.ok(gsCode.includes("'" + col + "'"), `Missing summary column in Code.gs: ${col}`);
+  });
+  sandbox.NeuroStudy.Storage.RAW_TRIAL_CSV_HEADERS.forEach((col) => {
+    assert.ok(gsCode.includes("'" + col + "'"), `Missing raw trial column in Code.gs: ${col}`);
+  });
 });

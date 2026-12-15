@@ -6,6 +6,7 @@
   const SESSIONS_KEY = 'neuro_iat_phq9_sessions_v1';
   const FACILITATOR_PWD_KEY = 'neuro_iat_facilitator_pwd_v1';
   const ID_PREFIX_KEY = 'neuro_iat_id_prefix_v1';
+  const CLOUD_URL_KEY = 'neuro_iat_cloud_sync_url_v1';
 
   const SUMMARY_CSV_HEADERS = [
     'participant_id',
@@ -253,8 +254,8 @@
     return rowsToCsv(SUMMARY_CSV_HEADERS, sessions || []);
   }
 
-  function buildRawTrialsCsv(participant, trials) {
-    const rows = (trials || []).map(function (t) {
+  function buildRawTrialRows(participant, trials) {
+    return (trials || []).map(function (t) {
       return {
         participant_id: participant.participantId,
         demo_mode: Boolean(participant.demoMode),
@@ -281,7 +282,10 @@
         fast_lt_300ms: Boolean(t.latencyMs < 300)
       };
     });
-    return rowsToCsv(RAW_TRIAL_CSV_HEADERS, rows);
+  }
+
+  function buildRawTrialsCsv(participant, trials) {
+    return rowsToCsv(RAW_TRIAL_CSV_HEADERS, buildRawTrialRows(participant, trials));
   }
 
   function downloadCsvFile(filename, csvContent) {
@@ -523,6 +527,52 @@
     return clean;
   }
 
+  function getDefaultCloudSyncUrl() {
+    if (
+      NeuroStudy.Config &&
+      NeuroStudy.Config.CLOUD_SYNC &&
+      typeof NeuroStudy.Config.CLOUD_SYNC.ENDPOINT_URL === 'string'
+    ) {
+      return NeuroStudy.Config.CLOUD_SYNC.ENDPOINT_URL.trim();
+    }
+    return '';
+  }
+
+  function getCloudSyncUrl() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const stored = localStorage.getItem(CLOUD_URL_KEY);
+        if (stored && stored.trim()) {
+          return stored.trim();
+        }
+      }
+    } catch (err) {
+      console.warn('Could not read Cloud Sync URL from localStorage:', err);
+    }
+    return getDefaultCloudSyncUrl();
+  }
+
+  function setCloudSyncUrl(url) {
+    const clean = String(url || '').trim();
+    try {
+      if (typeof localStorage !== 'undefined') {
+        if (clean) {
+          localStorage.setItem(CLOUD_URL_KEY, clean);
+        } else {
+          localStorage.removeItem(CLOUD_URL_KEY);
+        }
+      }
+    } catch (err) {
+      console.warn('Could not save Cloud Sync URL to localStorage:', err);
+    }
+    return clean;
+  }
+
+  function isCloudSyncConfigured() {
+    const url = getCloudSyncUrl();
+    return /^https:\/\/.+/i.test(url);
+  }
+
   function getNextAutoParticipantId(prefix, sessions) {
     const cleanPrefix = sanitizeIdPrefix(prefix || getIdPrefix());
     const list = Array.isArray(sessions) ? sessions : loadSessions();
@@ -531,6 +581,19 @@
         return String(s.participant_id || '').trim().toUpperCase();
       })
     );
+
+    // When central Google Sheets sync is enabled, generate a collision-free
+    // 4-digit anonymous code (e.g., P-4829) so borrowed school laptops never collide on P01.
+    if (isCloudSyncConfigured()) {
+      for (let attempt = 0; attempt < 100; attempt++) {
+        const rand4 = Math.floor(1000 + Math.random() * 9000);
+        const candidate = cleanPrefix + '-' + rand4;
+        if (!existing.has(candidate)) {
+          return candidate;
+        }
+      }
+    }
+
     let num = 1;
     while (num < 9999) {
       const candidate = cleanPrefix + (num < 10 ? '0' + num : String(num));
@@ -540,6 +603,119 @@
       num += 1;
     }
     return cleanPrefix + '01';
+  }
+
+  function markSessionCloudSynced(participantId, timestampIso) {
+    const sessions = loadSessions();
+    let changed = false;
+    for (let i = 0; i < sessions.length; i++) {
+      if (
+        String(sessions[i].participant_id || '') === String(participantId || '') &&
+        String(sessions[i].timestamp_iso || '') === String(timestampIso || '')
+      ) {
+        sessions[i]._cloud_synced = true;
+        changed = true;
+      }
+    }
+    if (changed) {
+      saveSessions(sessions);
+    }
+    return changed;
+  }
+
+  function getUnsyncedRealSessions() {
+    return loadSessions().filter(function (s) {
+      return !s.demo_mode && !s._cloud_synced;
+    });
+  }
+
+  /**
+   * Sends a completed session (Summary + optional Raw Trials) to the central
+   * Google Apps Script Web App using text/plain to avoid CORS preflight failures.
+   */
+  function syncRecordToCloud(summaryRecord, rawTrialRows, explicitUrl) {
+    const url = (explicitUrl || getCloudSyncUrl() || '').trim();
+    if (!/^https:\/\/.+/i.test(url)) {
+      return Promise.resolve({ ok: false, skipped: true, reason: 'not_configured' });
+    }
+    if (typeof fetch !== 'function') {
+      return Promise.resolve({ ok: false, error: 'Fetch API unavailable' });
+    }
+
+    const includeTrials =
+      !NeuroStudy.Config ||
+      !NeuroStudy.Config.CLOUD_SYNC ||
+      NeuroStudy.Config.CLOUD_SYNC.INCLUDE_RAW_TRIALS !== false;
+
+    const payload = {
+      action: 'submit',
+      summary: summaryRecord,
+      rawTrials: includeTrials && Array.isArray(rawTrialRows) ? rawTrialRows : []
+    };
+
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    })
+      .then(function (resp) {
+        if (!resp.ok) {
+          throw new Error('HTTP ' + resp.status);
+        }
+        return resp.text();
+      })
+      .then(function (text) {
+        let data = {};
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error('Unexpected response from Google Apps Script');
+        }
+        if (!data.ok) {
+          throw new Error(data.error || 'Google Sheets sync rejected request');
+        }
+        markSessionCloudSynced(summaryRecord.participant_id, summaryRecord.timestamp_iso);
+        return {
+          ok: true,
+          duplicate: Boolean(data.duplicate),
+          trialsWritten: data.trials_written || 0
+        };
+      })
+      .catch(function (err) {
+        return {
+          ok: false,
+          error: err && err.message ? err.message : String(err)
+        };
+      });
+  }
+
+  function testCloudSyncConnection(explicitUrl) {
+    const url = (explicitUrl || getCloudSyncUrl() || '').trim();
+    if (!/^https:\/\/.+/i.test(url)) {
+      return Promise.resolve({ ok: false, error: 'Please enter a valid https:// Google Apps Script URL.' });
+    }
+    if (typeof fetch !== 'function') {
+      return Promise.resolve({ ok: false, error: 'Fetch API unavailable' });
+    }
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'ping' }),
+      redirect: 'follow'
+    })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.text();
+      })
+      .then(function (text) {
+        const data = JSON.parse(text);
+        if (!data.ok) throw new Error(data.error || 'Connection rejected');
+        return { ok: true };
+      })
+      .catch(function (err) {
+        return { ok: false, error: err && err.message ? err.message : String(err) };
+      });
   }
 
   const exported = {
@@ -556,6 +732,7 @@
     pickBalancedCondition: pickBalancedCondition,
     buildSummaryRecord: buildSummaryRecord,
     buildSummaryCsv: buildSummaryCsv,
+    buildRawTrialRows: buildRawTrialRows,
     buildRawTrialsCsv: buildRawTrialsCsv,
     buildBackupJson: buildBackupJson,
     downloadCsvFile: downloadCsvFile,
@@ -566,7 +743,15 @@
     verifyFacilitatorPassword: verifyFacilitatorPassword,
     getIdPrefix: getIdPrefix,
     setIdPrefix: setIdPrefix,
-    getNextAutoParticipantId: getNextAutoParticipantId
+    getNextAutoParticipantId: getNextAutoParticipantId,
+    getDefaultCloudSyncUrl: getDefaultCloudSyncUrl,
+    getCloudSyncUrl: getCloudSyncUrl,
+    setCloudSyncUrl: setCloudSyncUrl,
+    isCloudSyncConfigured: isCloudSyncConfigured,
+    markSessionCloudSynced: markSessionCloudSynced,
+    getUnsyncedRealSessions: getUnsyncedRealSessions,
+    syncRecordToCloud: syncRecordToCloud,
+    testCloudSyncConnection: testCloudSyncConnection
   };
 
   NeuroStudy.Storage = exported;

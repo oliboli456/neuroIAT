@@ -16,6 +16,8 @@
     phq9DurationSec: null,
     phq9Result: null,
     qualityResult: null,
+    currentSummaryRecord: null,
+    currentRawTrialRows: null,
     activeEngine: null,
     studyInProgress: false,
     duplicateConfirmedId: null
@@ -184,11 +186,37 @@
     if (authErr) authErr.classList.add('hidden');
   }
 
+  function refreshCloudSyncUI() {
+    const configured = NeuroStudy.Storage.isCloudSyncConfigured();
+    const pending = NeuroStudy.Storage.getUnsyncedRealSessions();
+    const badge = $('cloud-sync-badge');
+    const syncBtn = $('btn-sync-pending-rows');
+
+    if (badge) {
+      if (!configured) {
+        badge.textContent = 'Local Only';
+        badge.className = 'badge badge-neutral';
+      } else if (pending.length > 0) {
+        badge.textContent = pending.length + ' Pending Sync';
+        badge.className = 'badge badge-warn';
+      } else {
+        badge.textContent = 'Connected';
+        badge.className = 'badge badge-ok';
+      }
+    }
+
+    if (syncBtn) {
+      syncBtn.textContent = 'Sync Pending Rows (' + pending.length + ')';
+      syncBtn.disabled = !configured || pending.length === 0;
+    }
+  }
+
   function refreshSavedSessionsUI() {
     const sessions = NeuroStudy.Storage.loadSessions();
     const count = sessions.length;
 
     updateAssignedIdDisplay();
+    refreshCloudSyncUI();
 
     const welcomeCount = $('welcome-saved-count');
     if (welcomeCount) {
@@ -836,6 +864,77 @@
     return (num >= 0 ? '+' : '') + num.toFixed(decimals);
   }
 
+  function setResultsSyncBanner(kind, text, showRetry) {
+    const banner = $('results-cloud-sync-banner');
+    const textEl = $('results-cloud-sync-text');
+    const retryBtn = $('btn-retry-current-sync');
+    if (!banner || !textEl) return;
+
+    banner.className = 'cloud-sync-banner cloud-sync-' + kind;
+    textEl.textContent = text;
+    if (retryBtn) {
+      if (showRetry) {
+        retryBtn.classList.remove('hidden');
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+  }
+
+  function syncCurrentSessionToCloud() {
+    if (!state.currentSummaryRecord) return;
+
+    const skipDemo =
+      !NeuroStudy.Config ||
+      !NeuroStudy.Config.CLOUD_SYNC ||
+      NeuroStudy.Config.CLOUD_SYNC.SKIP_DEMO_RUNS !== false;
+
+    if (state.participant && state.participant.demoMode && skipDemo) {
+      setResultsSyncBanner(
+        'info',
+        'Demo Mode session — saved locally only (not sent to central Google Sheet).',
+        false
+      );
+      return;
+    }
+
+    if (!NeuroStudy.Storage.isCloudSyncConfigured()) {
+      setResultsSyncBanner(
+        'info',
+        'Local-only mode — add your Google Apps Script URL in Facilitator Options to auto-sync across laptops.',
+        false
+      );
+      return;
+    }
+
+    setResultsSyncBanner('pending', 'Syncing results to central Google Sheet…', false);
+
+    NeuroStudy.Storage.syncRecordToCloud(
+      state.currentSummaryRecord,
+      state.currentRawTrialRows
+    ).then(function (res) {
+      if (res && res.ok) {
+        setResultsSyncBanner(
+          'ok',
+          '✓ Synced automatically to central Google Sheet (Summary' +
+            (res.trialsWritten > 0 ? ' + ' + res.trialsWritten + ' raw trials' : '') +
+            ').',
+          false
+        );
+        refreshCloudSyncUI();
+      } else {
+        setResultsSyncBanner(
+          'warn',
+          'Could not sync to Google Sheets (' +
+            (res && res.error ? res.error : 'offline') +
+            '). Data is safely stored in this browser.',
+          true
+        );
+        refreshCloudSyncUI();
+      }
+    });
+  }
+
   function completeStudyAndShowResults() {
     state.studyInProgress = false;
     state.participant.completedAtIso = new Date().toISOString();
@@ -858,11 +957,17 @@
       state.phq9Result,
       state.qualityResult
     );
+    state.currentSummaryRecord = summaryRecord;
+    state.currentRawTrialRows = NeuroStudy.Storage.buildRawTrialRows(
+      state.participant,
+      state.iatTrials
+    );
     NeuroStudy.Storage.addSession(summaryRecord);
 
-    // Pre-render facilitator results in background, but show participant Thank-You screen first
+    // Pre-render facilitator results in background, sync to Google Sheets, and show Thank-You screen
     renderResultsScreen();
     refreshSavedSessionsUI();
+    syncCurrentSessionToCloud();
     showParticipantCompleteScreen();
   }
 
@@ -1208,6 +1313,8 @@
     state.phq9DurationSec = null;
     state.phq9Result = null;
     state.qualityResult = null;
+    state.currentSummaryRecord = null;
+    state.currentRawTrialRows = null;
     state.duplicateConfirmedId = null;
 
     // Clear participant-specific fields while keeping facilitator settings (prefix, group, demo toggle, task order) intact
@@ -1521,6 +1628,89 @@
     });
 
     $('btn-welcome-back-consent').addEventListener('click', showConsentScreen);
+
+    // Central Google Sheets Sync settings & retry buttons
+    const cloudUrlInput = $('input-cloud-sync-url');
+    const cloudFeedback = $('cloud-sync-feedback');
+    if (cloudUrlInput) {
+      cloudUrlInput.value = NeuroStudy.Storage.getCloudSyncUrl();
+    }
+
+    function showCloudFeedback(kind, message) {
+      if (!cloudFeedback) return;
+      cloudFeedback.className = 'alert ' + (kind === 'error' ? 'alert-error' : 'alert-support');
+      cloudFeedback.textContent = message;
+      cloudFeedback.classList.remove('hidden');
+    }
+
+    $('btn-save-cloud-url').addEventListener('click', function () {
+      const val = cloudUrlInput ? cloudUrlInput.value.trim() : '';
+      if (val && !/^https:\/\/.+/i.test(val)) {
+        showCloudFeedback('error', 'URL must start with https:// (e.g., https://script.google.com/macros/s/.../exec).');
+        return;
+      }
+      NeuroStudy.Storage.setCloudSyncUrl(val);
+      refreshCloudSyncUI();
+      updateAssignedIdDisplay();
+      if (val) {
+        showCloudFeedback('ok', 'Google Sheets Web App URL saved in this browser.');
+        showToast('Google Sheets Sync enabled.');
+      } else {
+        showCloudFeedback('ok', 'Cleared browser override URL.');
+      }
+    });
+
+    $('btn-test-cloud-sync').addEventListener('click', function () {
+      const val = cloudUrlInput ? cloudUrlInput.value.trim() : NeuroStudy.Storage.getCloudSyncUrl();
+      showCloudFeedback('ok', 'Testing connection to Google Apps Script…');
+      NeuroStudy.Storage.testCloudSyncConnection(val).then(function (res) {
+        if (res && res.ok) {
+          showCloudFeedback('ok', '✓ Connection succeeded! Your Google Sheet collector is live and ready.');
+          showToast('Google Sheets connection verified!');
+        } else {
+          showCloudFeedback(
+            'error',
+            'Connection failed: ' + (res && res.error ? res.error : 'Unknown error') + '. Make sure deployment is set to "Anyone".'
+          );
+        }
+      });
+    });
+
+    $('btn-sync-pending-rows').addEventListener('click', function () {
+      const pending = NeuroStudy.Storage.getUnsyncedRealSessions();
+      if (pending.length === 0) return;
+      showCloudFeedback('ok', 'Syncing ' + pending.length + ' pending participant(s)…');
+
+      let synced = 0;
+      let failed = 0;
+      let chain = Promise.resolve();
+      pending.forEach(function (rec) {
+        chain = chain.then(function () {
+          return NeuroStudy.Storage.syncRecordToCloud(rec, []).then(function (res) {
+            if (res && res.ok) {
+              synced += 1;
+            } else {
+              failed += 1;
+            }
+          });
+        });
+      });
+
+      chain.then(function () {
+        refreshCloudSyncUI();
+        if (failed === 0) {
+          showCloudFeedback('ok', '✓ Synced all ' + synced + ' pending participant(s) to Google Sheets.');
+          showToast('Synced ' + synced + ' participant(s) to Google Sheets.');
+        } else {
+          showCloudFeedback(
+            'error',
+            'Synced ' + synced + ' row(s), but ' + failed + ' failed. Check your connection and retry.'
+          );
+        }
+      });
+    });
+
+    $('btn-retry-current-sync').addEventListener('click', syncCurrentSessionToCloud);
 
     showConsentScreen();
   }

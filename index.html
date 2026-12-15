@@ -576,6 +576,44 @@
             </div>
           </details>
 
+          <!-- Central Google Sheets Sync (Multi-Laptop) -->
+          <details class="collapsible-card" style="margin-top: 0; margin-bottom: 10px;">
+            <summary>
+              <span>Central Google Sheets Sync (Multi-Laptop)</span>
+              <span id="cloud-sync-badge" class="badge badge-neutral" style="margin-left: auto; margin-right: 12px;">
+                Local Only
+              </span>
+            </summary>
+            <div class="details-body">
+              <div class="form-field">
+                <label for="input-cloud-sync-url">Google Apps Script Web App URL</label>
+                <input
+                  type="text"
+                  id="input-cloud-sync-url"
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                  autocomplete="off"
+                />
+                <span class="field-hint">
+                  When set, every completed real (non-demo) participant automatically syncs to your
+                  central Google Sheet (<code>Summary</code> + <code>Raw_Trials</code> tabs) and
+                  uses collision-free IDs (e.g., <code>P-4829</code>) across borrowed laptops.
+                </span>
+              </div>
+              <div id="cloud-sync-feedback" class="alert hidden" role="status"></div>
+              <div class="actions-row" style="margin-top: 12px; gap: 8px;">
+                <button type="button" id="btn-save-cloud-url" class="btn btn-primary btn-sm">
+                  Save URL
+                </button>
+                <button type="button" id="btn-test-cloud-sync" class="btn btn-secondary btn-sm">
+                  Test Connection
+                </button>
+                <button type="button" id="btn-sync-pending-rows" class="btn btn-secondary btn-sm" disabled>
+                  Sync Pending Rows (0)
+                </button>
+              </div>
+            </div>
+          </details>
+
           <!-- Change Facilitator Password -->
           <details class="collapsible-card" style="margin-top: 0; margin-bottom: 0;">
             <summary>Change Facilitator Password</summary>
@@ -993,6 +1031,18 @@
       <!-- Google Sheets CSV Export Panel -->
       <section class="export-card">
         <h2>Google Sheets Data Export</h2>
+
+        <div id="results-cloud-sync-banner" class="cloud-sync-banner hidden" role="status">
+          <span id="results-cloud-sync-text"></span>
+          <button
+            type="button"
+            id="btn-retry-current-sync"
+            class="btn btn-secondary btn-sm hidden"
+          >
+            Retry Sync Now
+          </button>
+        </div>
+
         <p class="subtitle">
           Import <code>summary_all_participants.csv</code> directly into Google Sheets (File &rarr;
           Import) to compute Pearson's <em>r</em> correlation and scatterplots between IAT D-Score
