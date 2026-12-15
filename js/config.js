@@ -166,6 +166,8 @@
    */
   function buildIATBlocks(initialPairing, demoMode) {
     const isMeHopelessFirst = initialPairing === 'me_hopeless_first';
+    const nPractice = demoMode ? IAT_TIMING.DEMO_TRIALS_PER_BLOCK : 12;
+    const nSwitchPractice = demoMode ? IAT_TIMING.DEMO_TRIALS_PER_BLOCK : 28;
     const n20 = demoMode ? IAT_TIMING.DEMO_TRIALS_PER_BLOCK : 20;
     const n40 = demoMode ? IAT_TIMING.DEMO_TRIALS_PER_BLOCK : 40;
 
@@ -186,7 +188,7 @@
         pairing: 'target_only',
         isCombined: false,
         isCritical: false,
-        trialCount: n20,
+        trialCount: nPractice,
         leftCategories: [firstLeftTarget],
         rightCategories: [firstRightTarget],
         instruction:
@@ -200,7 +202,7 @@
         pairing: 'attribute_only',
         isCombined: false,
         isCritical: false,
-        trialCount: n20,
+        trialCount: nPractice,
         leftCategories: ['HOPELESS'],
         rightCategories: ['HOPEFUL'],
         instruction:
@@ -242,7 +244,7 @@
         pairing: 'target_reversed',
         isCombined: false,
         isCritical: false,
-        trialCount: n40,
+        trialCount: nSwitchPractice,
         leftCategories: [reversedLeftTarget],
         rightCategories: [reversedRightTarget],
         instruction:

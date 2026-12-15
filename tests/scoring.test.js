@@ -37,7 +37,7 @@ runTest('7-block structure trial counts in standard vs demo mode', () => {
   assert.strictEqual(stdBlocks.length, 7);
   assert.deepStrictEqual(
     stdBlocks.map((b) => b.trialCount),
-    [20, 20, 20, 40, 40, 20, 40]
+    [12, 12, 20, 40, 28, 20, 40]
   );
 
   const demoBlocks = Config.buildIATBlocks('me_hopeless_first', true);

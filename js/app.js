@@ -1080,7 +1080,7 @@
           ? 'Me + Hopeless (sign = +1)'
           : 'Me + Hopeful (sign = -1)'
       ],
-      ['Demo Mode', p.demoMode ? 'Yes (4 trials/block)' : 'No (Standard 20/40 trials)'],
+      ['Demo Mode', p.demoMode ? 'Yes (4 trials/block)' : 'No (172 trials; scored 20/40)'],
       ['Automated Quality Decision', quality.status + ' (' + quality.flagsJoined + ')'],
       ['IAT D-Score (Greenwald et al., 2003)', formatSigned(iat.dScore, 4)],
       ['Mean Congruent RT (Me + Hopeless)', formatNumber(iat.meanCongruentRtMs, 2, ' ms')],
